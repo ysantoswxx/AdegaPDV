@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso ao Sistema — Adega PDV</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="tela-login">
+        <div class="caixa-login">
+            <div class="caixa-login__logo">
+                <h1>Adega PDV</h1>
+                <p>Sistema de Gerenciamento de Estoque</p>
+            </div>
+
+            {% if erro %}
+            <div class="alerta alerta--erro">{{ erro }}</div>
+            {% endif %}
+
+            <form action="/auth/login" method="post">
+                <div class="grupo-campo">
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="campo"
+                        placeholder="seu@email.com"
+                        required
+                        autofocus
+                    >
+                </div>
+                <div class="grupo-campo">
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        class="campo"
+                        placeholder="••••••••"
+                        required
+                    >
+                </div>
+                <button type="submit" class="btn btn--primario" style="width: 100%; margin-top: 8px;">
+                    Entrar no Sistema
+                </button>
+            </form>
+
+            <p style="text-align: center; margin-top: 20px; font-size: 0.88rem; color: #666;">
+                Não possui conta?
+                <a href="/auth/cadastro" style="color: #8b0000; font-weight: 600;">Solicitar cadastro</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

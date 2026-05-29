@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block titulo %}Dashboard{% endblock %}
+
+{% block conteudo %}
+<div class="cabecalho-pagina">
+    <h1>Painel de Controle</h1>
+    <span style="font-size: 0.9rem; color: #666;">
+        Bem-vindo, <strong>{{ usuario.nome }}</strong>
+        &nbsp;|&nbsp;
+        <span class="badge badge--{{ usuario.perfil }}">{{ usuario.perfil | capitalize }}</span>
+    </span>
+</div>
+
+<!-- Estatísticas gerais -->
+<div class="cards-estatisticas">
+    <div class="card-estatistica">
+        <div class="card-estatistica__valor">{{ total_produtos }}</div>
+        <div class="card-estatistica__rotulo">Produtos Cadastrados</div>
+    </div>
+    <div class="card-estatistica">
+        <div class="card-estatistica__valor">{{ total_categorias }}</div>
+        <div class="card-estatistica__rotulo">Categorias</div>
+    </div>
+    <div class="card-estatistica">
+        <div class="card-estatistica__valor" style="color: #dc3545;">{{ estoque_baixo }}</div>
+        <div class="card-estatistica__rotulo">Produtos com Estoque Baixo</div>
+    </div>
+</div>
+
+<!-- Atalhos rápidos -->
+<div class="card">
+    <div class="card__titulo">Acesso Rápido</div>
+    <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+        <a href="/produtos/" class="btn btn--primario">Gerenciar Produtos</a>
+        <a href="/categorias/" class="btn btn--secundario">Gerenciar Categorias</a>
+        {% if usuario.perfil == 'admin' %}
+        <a href="/usuarios/" class="btn btn--secundario">Gerenciar Usuários</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Informações do sistema -->
+<div class="card">
+    <div class="card__titulo">Sobre o Sistema</div>
+    <p style="color: #555; line-height: 1.7;">
+        O <strong>Adega PDV</strong> é um sistema de gerenciamento de estoque e ponto de venda
+        desenvolvido com <strong>FastAPI</strong>, <strong>SQLAlchemy</strong> e <strong>Jinja2</strong>,
+        seguindo o padrão arquitetural <strong>MVC</strong>. O controle de acesso é baseado em perfis
+        (<em>admin</em> e <em>operador</em>), com autenticação via token <strong>JWT</strong> armazenado
+        em cookie seguro.
+    </p>
+</div>
+{% endblock %}

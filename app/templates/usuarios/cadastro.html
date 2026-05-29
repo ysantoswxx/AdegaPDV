@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block titulo %}Novo Usuário{% endblock %}
+
+{% block conteudo %}
+<div class="cabecalho-pagina">
+    <h1>Cadastrar Novo Usuário</h1>
+    <a href="/usuarios/" class="btn btn--secundario">Voltar</a>
+</div>
+
+<div class="card" style="max-width: 700px;">
+    <div class="card__titulo">Dados do Usuário</div>
+
+    {% if erro %}
+    <div class="alerta alerta--erro">{{ erro }}</div>
+    {% endif %}
+
+    <form action="/usuarios/novo" method="post">
+        <div class="grade-formulario">
+            <div class="grupo-campo">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" name="nome" class="campo" required autofocus>
+            </div>
+            <div class="grupo-campo">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" class="campo" required>
+            </div>
+            <div class="grupo-campo">
+                <label for="senha">Senha Provisória</label>
+                <input type="password" id="senha" name="senha" class="campo" required minlength="6">
+            </div>
+            <div class="grupo-campo">
+                <label for="perfil">Perfil de Acesso</label>
+                <select id="perfil" name="perfil" class="campo" required>
+                    <option value="operador">Operador</option>
+                    <option value="admin">Administrador</option>
+                </select>
+            </div>
+        </div>
+        <div style="margin-top: 10px;">
+            <button type="submit" class="btn btn--primario">Cadastrar Usuário</button>
+        </div>
+    </form>
+
+    <div class="alerta alerta--aviso" style="margin-top: 20px;">
+        <strong>Atenção:</strong> Apenas administradores podem cadastrar novos usuários.
+        Certifique-se de que o e-mail informado é único no sistema.
+    </div>
+</div>
+{% endblock %}

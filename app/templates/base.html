@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Adega PDV{% endblock %} — Adega PDV</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar de navegação -->
+        <aside class="sidebar">
+            <div class="sidebar__logo">Adega PDV</div>
+            <nav class="sidebar__nav">
+                <ul>
+                    <li>
+                        <a href="/dashboard">
+                            <span class="icone">&#x1F4CA;</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/produtos/">
+                            <span class="icone">&#x1F4E6;</span>
+                            <span>Produtos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/categorias/">
+                            <span class="icone">&#x1F3F7;&#xFE0F;</span>
+                            <span>Categorias</span>
+                        </a>
+                    </li>
+                    {% if usuario.perfil == 'admin' %}
+                    <li>
+                        <a href="/usuarios/">
+                            <span class="icone">&#x1F465;</span>
+                            <span>Usuários</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            <div class="sidebar__rodape">
+                <a href="/auth/logout">
+                    <span class="icone">&#x1F6AA;</span>
+                    <span>Sair</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Conteúdo principal -->
+        <main class="conteudo-principal">
+            {% block conteudo %}{% endblock %}
+        </main>
+    </div>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
